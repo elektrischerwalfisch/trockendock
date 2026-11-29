@@ -465,6 +465,37 @@ EOF
   menu_run "$WP_STACK" wp-content owner toggle --project "$folder" --yes
 }
 
+menu_wordpress_multisite_convert() {
+  local folder title="" args=()
+
+  menu_pick_compose_project "Multisite convert — choose project" "all"
+  [[ -n "${MENU_SELECTED_PROJECT:-}" ]] || return 0
+  folder="$(basename "$MENU_SELECTED_PROJECT")"
+
+  echo
+  echo "Converts a fresh single-site install to path Multisite locally."
+  echo "Always WP_MULTISITE_SUBDOMAIN=0 — no subdomain / multi-domain option (unsupported locally)."
+  echo "Order: WP-CLI convert → WP_MULTISITE=1 + SUBDOMAIN=0 → recreate wordpress."
+  echo "Requires: stack running, WordPress installer completed, not already Multisite."
+  echo
+  title="$(menu_prompt "Network title (Enter = current site title)")"
+
+  args=(multisite convert --project "$folder")
+  [[ -n "$title" ]] && args+=(--title "$title")
+
+  if menu_confirm_yes "Dry run only"; then
+    menu_run "$WP_STACK" "${args[@]}"
+    return 0
+  fi
+
+  if ! menu_confirm_yes "Apply convert for ${folder} (--yes)"; then
+    echo "Cancelled."
+    menu_pause
+    return 0
+  fi
+  menu_run "$WP_STACK" "${args[@]}" --yes
+}
+
 menu_wordpress() {
   local choice
   while true; do
@@ -478,6 +509,7 @@ WordPress
   4) Replace URLs
   5) Image bump
   6) Switch wp-content ownership
+  7) Multisite convert
   0) Back
 
 EOF
@@ -489,6 +521,7 @@ EOF
       4) menu_wordpress_urls_replace ;;
       5) menu_wordpress_image_bump ;;
       6) menu_wordpress_wp_content_owner ;;
+      7) menu_wordpress_multisite_convert ;;
       0|"") return 0 ;;
       *) echo "Unknown choice: ${choice}" ;;
     esac

@@ -26,7 +26,7 @@ Create/start basics: [`getting-started.md`](getting-started.md). CLI flags: [`..
 | `WORDPRESS_IMAGE`        | Compose WP/PHP pin (migrate proposes / writes on `--yes`)          |
 | `MARIADB_IMAGE`          | Compose MariaDB pin (migrate proposes / writes on `--yes`)         |
 | `WP_MULTISITE`           | Set by migrate when `*_blogs` is in the dump; do not guess early   |
-| `WP_MULTISITE_SUBDOMAIN` | `0` path (`/en/`), `1` subdomain — local default is path           |
+| `WP_MULTISITE_SUBDOMAIN` | Install type from dump (`0` path / `1` subdomain). Local multi-domain/subdomain hosting is unsupported; path is the practical local mode. |
 
 `DOMAIN_CURRENT_SITE` is always `localhost:<WP_PORT>` via Compose (no separate env var).
 

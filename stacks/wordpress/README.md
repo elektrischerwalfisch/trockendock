@@ -91,6 +91,17 @@ wp-stack wp-content owner set www-data|host --project <folder> --yes
 
 Details: [`../../docs/wordpress/getting-started.md`](../../docs/wordpress/getting-started.md#ownership-wp-content).
 
+### Multisite convert (fresh site)
+
+Path Multisite only (always `WP_MULTISITE_SUBDOMAIN=0`). No subdomain / multi-domain option locally. Prefer the menu (**WordPress** → **Multisite convert**). CLI:
+
+```bash
+wp-stack multisite convert --project <folder>
+wp-stack multisite convert --project <folder> --title "My Network" --yes
+```
+
+Details: [`../../docs/wordpress/multisite-convert.md`](../../docs/wordpress/multisite-convert.md).
+
 ### Migrate step by step
 
 The building blocks `migrate` uses, also callable on their own. Run inside the project directory or with `--project <folder>`; the stack must be running.

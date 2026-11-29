@@ -27,6 +27,7 @@ services:
       WORDPRESS_TABLE_PREFIX: ${WP_TABLE_PREFIX:-wp_}
       # Multisite toggles (read by WORDPRESS_CONFIG_EXTRA). DOMAIN_CURRENT_SITE is
       # derived as localhost:<WP_PORT> so it stays in sync with the published port.
+      # Local convert always uses path (SUBDOMAIN=0); multi-domain hosting unsupported.
       WP_PORT: ${WP_PORT}
       WP_MULTISITE: ${WP_MULTISITE:-0}
       WP_MULTISITE_SUBDOMAIN: ${WP_MULTISITE_SUBDOMAIN:-0}

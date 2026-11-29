@@ -93,14 +93,14 @@ The template sets `FS_METHOD` via Compose so wp-admin does not ask for FTP crede
 
 ## Multisite (pointer)
 
-| Variable                 | Role                                                                          |
-|--------------------------|-------------------------------------------------------------------------------|
-| `WP_MULTISITE`           | `0` off / `1` on — injects Multisite defines through `WORDPRESS_CONFIG_EXTRA` |
-| `WP_MULTISITE_SUBDOMAIN` | `0` path-based (`/en/`), `1` subdomain                                        |
+| Variable                 | Role                                                                                          |
+| ------------------------ | --------------------------------------------------------------------------------------------- |
+| `WP_MULTISITE`           | `0` off / `1` on — injects Multisite defines through `WORDPRESS_CONFIG_EXTRA`                 |
+| `WP_MULTISITE_SUBDOMAIN` | Install type: `0` path (`/en/`), `1` subdomain — local convert always writes `0`; migrate may set from dump |
 
-`DOMAIN_CURRENT_SITE` is derived as `localhost:<WP_PORT>` inside the container.
+`DOMAIN_CURRENT_SITE` is derived as `localhost:<WP_PORT>` inside the container. Local subdomain / multi-domain Multisite is **unsupported**.
 
-Turning a **fresh** single-site into Multisite: convert the DB first, **then** set `WP_MULTISITE=1`. Full steps: [`multisite-convert.md`](multisite-convert.md).
+Turning a **fresh** single-site into Multisite: menu **WordPress → Multisite convert** (or `wp-stack multisite convert`) — path only. Convert the DB first, **then** set `WP_MULTISITE=1`. Full steps: [`multisite-convert.md`](multisite-convert.md).
 
 Network DB upgrade after a Core bump (browser „Upgrade Network“ often fails on `localhost:<WP_PORT>`): [`multisite-convert.md`](multisite-convert.md#network-database-upgrade-after-core-bumps). Prefer the mu-plugin `trockendock-docker-loopback.php` shipped with the template.
 

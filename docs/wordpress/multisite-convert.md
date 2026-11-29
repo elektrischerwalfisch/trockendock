@@ -4,8 +4,6 @@ For **new** Trockendock projects that start as a normal WordPress install and sh
 
 **Not** for importing an existing Multisite dump — `wp-stack migrate` sets `WP_MULTISITE` when `*_blogs` is present. See [`migration.md`](migration.md).
 
-`./start-menu.sh` does **not** wrap Multisite convert — use the WP-CLI steps below. Project create / start / stop remain available via the menu ([`../getting-started.md`](../getting-started.md)).
-
 ## Order of operations (mandatory)
 
 Compose injects full Multisite defines when `WP_MULTISITE=1` (`MULTISITE`, `DOMAIN_CURRENT_SITE`, …). Those require network tables (`{prefix}blogs`, `{prefix}site`, …) **already** in the database.
@@ -16,14 +14,17 @@ Compose injects full Multisite defines when `WP_MULTISITE=1` (`MULTISITE`, `DOMA
 
 `WP_MULTISITE=1` **before** convert → broken/empty site (missing network tables).
 
-## Path vs subdomain
+## Path Multisite only (local)
 
-| Mode                              | `.env`                     | Local recommendation |
-|-----------------------------------|----------------------------|----------------------|
-| Path (`/en/`, `/de/`, …)          | `WP_MULTISITE_SUBDOMAIN=0` | Yes                  |
-| Subdomain (`en.localhost`, …)     | `WP_MULTISITE_SUBDOMAIN=1` | No                   |
+Local convert (menu + CLI) **always** uses path Multisite and writes `WP_MULTISITE_SUBDOMAIN=0`. There is **no** subdomain or multi-domain chooser.
 
-With `localhost:<WP_PORT>`, subdomains are impractical (no wildcard DNS / port mapping). Default local: **path Multisite**.
+| Mode                               | Local status                                                                 |
+| ---------------------------------- | ---------------------------------------------------------------------------- |
+| Path (`/en/`, `/de/`, …)           | Supported — convert + recommended local default                              |
+| Subdomain (`en.localhost`, …)      | Unsupported locally (no wildcard DNS / port mapping on `localhost:<WP_PORT>`) |
+| Separate domains per site          | Unsupported locally — no domain-mapping workflow yet                         |
+
+`WP_MULTISITE_SUBDOMAIN` still exists in `.env` / Compose so **migrate** can record the dump’s install type. Do not treat `=1` as a working local multi-host setup.
 
 `DOMAIN_CURRENT_SITE` comes from Compose as `localhost:<WP_PORT>` — no separate env var.
 
@@ -36,9 +37,34 @@ The template `.htaccess` is mounted and maps path-Multisite assets (`/en/wp-cont
 - WordPress installer completed once (`http://localhost:<WP_PORT>/`)
 - Paths loaded if needed: `source config/load-config.sh` from `$TROCKENDOCK_ROOT`
 
-## Steps
+## Menu (preferred)
 
-All commands in the **project folder** (`${WEBSITES_ROOT}/<folder>`).
+`./start-menu.sh` → **WordPress** → **Multisite convert**
+
+1. Pick the project (compose project picker)
+2. Optional network title (Enter = current site title)
+3. Confirm dry-run, or confirm apply (`--yes`)
+
+Path Multisite only — always `SUBDOMAIN=0`; no subdomain / multi-domain chooser.
+
+## CLI
+
+```bash
+source config/load-config.sh
+export PATH="${TROCKENDOCK_ROOT}/stacks/wordpress/bin:$PATH"
+
+# Plan only (default)
+wp-stack multisite convert --project <folder>
+
+# Apply
+wp-stack multisite convert --project <folder> --title "My Network" --yes
+```
+
+Without `--yes`, prints the plan and runs the same guards (running stack, installed WP, not already Multisite, `WP_MULTISITE` not already `1`).
+
+## Manual (fallback)
+
+All commands in the **project folder** (`${WEBSITES_ROOT}/<folder>`). Prefer menu/CLI unless debugging.
 
 ### 1. Create network tables with WP-CLI
 
@@ -88,11 +114,11 @@ docker compose up -d --force-recreate wordpress
 
 ### 4. Verify
 
-| Check         | URL / action                                      |
-|---------------|---------------------------------------------------|
-| Frontend      | `http://localhost:<WP_PORT>/`                     |
-| Network Admin | `http://localhost:<WP_PORT>/wp-admin/network/`    |
-| New sites     | Network Admin → Sites → Add New (e.g. `/en/`)     |
+| Check         | URL / action                                   |
+| ------------- | ---------------------------------------------- |
+| Frontend      | `http://localhost:<WP_PORT>/`                  |
+| Network Admin | `http://localhost:<WP_PORT>/wp-admin/network/` |
+| New sites     | Network Admin → Sites → Add New (e.g. `/en/`)  |
 
 Use **http**, not https (no TLS on the publish port).
 
@@ -137,16 +163,17 @@ If Core was updated in wp-admin, also bump `WORDPRESS_IMAGE` in `.env` to the sa
 
 ## Scope
 
-| Situation                        | Approach                                              |
-|----------------------------------|-------------------------------------------------------|
-| Fresh site → Multisite           | This guide                                            |
-| Live Multisite dump              | [`migration.md`](migration.md) (`wp-stack migrate`)   |
-| Defines without convert          | Do not — site breaks without network tables           |
+| Situation                        | Approach                                            |
+| -------------------------------- | --------------------------------------------------- |
+| Fresh site → path Multisite      | Menu / `wp-stack multisite convert` (this guide)    |
+| Live Multisite dump              | [`migration.md`](migration.md) (`wp-stack migrate`) |
+| Local subdomain / multi-domain   | Unsupported — no workflow yet                       |
+| Defines without convert          | Do not — site breaks without network tables         |
 
 ## Related
 
-| Topic | Path |
-|-------|------|
-| Create / Multisite env pointer | [`getting-started.md`](getting-started.md) |
-| Migration | [`migration.md`](migration.md) |
-| Anti-patterns | [`../anti-patterns.md`](../anti-patterns.md) |
+| Topic                        | Path                                              |
+| ---------------------------- | ------------------------------------------------- |
+| Create / Multisite env pointer | [`getting-started.md`](getting-started.md)      |
+| Migration                    | [`migration.md`](migration.md)                    |
+| Anti-patterns                | [`../anti-patterns.md`](../anti-patterns.md)      |

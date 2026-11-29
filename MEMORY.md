@@ -7,10 +7,10 @@
 
 ## Current Status
 
-**Date**: 2026-11-27
+**Date**: 2026-11-29
 **Phase**: Phase 2 · Hardening & polish
 
-**Working on**: Phase 2 · C — slim-fill `docs/ARCHITECTURE.md`, or backlog Multisite convert / [#5](https://github.com/elektrischerwalfisch/trockendock/issues/5).
+**Working on**: Phase 2 · C — slim-fill `docs/ARCHITECTURE.md`, or [#5](https://github.com/elektrischerwalfisch/trockendock/issues/5) validate image pins.
 
 **Next steps**:
 - [x] 1) Pin on create/migrate (`docs/issue-worklogs/done/pin-stack-image-versions-on-create-migrate.md`) — local worklog closed 2026-11-25
@@ -21,7 +21,7 @@
 - [x] #6 Menu pick existing project (`docs/issue-worklogs/done/menu-pick-existing-project.md`) — local + GitHub closed 2026-11-26
 - [x] #4 Menu WP `wp-content` ownership switch (`docs/issue-worklogs/done/menu-wp-content-ownership-switch.md`) — local + GitHub closed 2026-11-26
 - [x] Platform purge project (`docs/issue-worklogs/done/menu-purge-project.md`) — local worklog closed 2026-11-27; commit when asked
-- [ ] Backlog: Multisite convert via menu/CLI ([`docs/issue-worklogs/unassigned/menu-multisite-convert.md`](docs/issue-worklogs/unassigned/menu-multisite-convert.md))
+- [x] Multisite convert via menu/CLI (`docs/issue-worklogs/done/menu-multisite-convert.md`) — local worklog closed 2026-11-29; commit when asked
 - [ ] Backlog: validate image pins exist on Hub/registry ([`docs/issue-worklogs/unassigned/validate-docker-image-pins-exist.md`](docs/issue-worklogs/unassigned/validate-docker-image-pins-exist.md)) (#5)
 
 ---
@@ -86,6 +86,9 @@
 - 2026-11-27 Worklog (unassigned): Platform purge project (folder + DB volume after Remove)
 - 2026-11-27 Platform purge: `bin/project-purge.sh` + menu item 7; Remove vs Purge docs; `tests/smoke-project-purge.sh` green; worklog → `active/`
 - 2026-11-27 Platform purge **close worklog** → `docs/issue-worklogs/done/`; Next = Phase 2 · C or Multisite convert / #5
+- 2026-11-29 Multisite convert: `wp-stack multisite convert` (path only; convert → `.env` → recreate) + menu item 7; smoke guards; docs menu-first
+- 2026-11-29 Multisite convert **close worklog** → `docs/issue-worklogs/done/`; Next = Phase 2 · C or #5
+- 2026-11-29 Multisite: clarified path-only locally (CLI/menu/docs/`.env.example`); `WP_MULTISITE_SUBDOMAIN` kept for migrate/Compose, not offered as convert option
 
 ---
 
@@ -94,7 +97,7 @@
 > AI assistants: read this section at the start of every new session
 
 - **Path Multisite**: template `.htaccess` must stay mounted; `/en/wp-content/...` otherwise 404s styles.
-- **Fresh Multisite**: run `wp core multisite-convert` **before** setting `WP_MULTISITE=1` (see `docs/wordpress/multisite-convert.md`).
+- **Fresh Multisite**: run `wp core multisite-convert` **before** setting `WP_MULTISITE=1` — prefer menu / `wp-stack multisite convert` (see `docs/wordpress/multisite-convert.md`).
 - **`wp-content` permissions**: after migrate/unpack, `700`/`600` as UID 1000 → blank page; www-data needs read (`33:33` + sane modes).
 - **HTTPS on publish ports**: Firefox HTTPS-First against `localhost:<WP_PORT>` looks like an endless load — use `http://`.
 - **`config/paths.env`**: machine-local; wrong `WEBSITES_ROOT` yields empty project lists in the menu/index. Wrong `TROCKENDOCK_ROOT` vs this checkout: stack CLIs still bind templates/`stacks/lib` from the script tree; hub/index scripts follow `paths.env`.

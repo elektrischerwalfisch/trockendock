@@ -26,7 +26,7 @@ Documents mistakes made in this project — wrong approaches and lessons learned
 **Situation**: Fresh WordPress project should become Multisite.
 **Wrong approach**: Set `WP_MULTISITE=1` immediately (Compose injects full `MULTISITE` defines).
 **Consequence**: Site breaks — network tables (`blogs`, `site`, …) missing.
-**Correct approach**: `wp core multisite-convert` first, then `WP_MULTISITE=1` + recreate. See `docs/wordpress/multisite-convert.md`.
+**Correct approach**: Prefer menu **Multisite convert** / `wp-stack multisite convert` (enforces order; always path / `SUBDOMAIN=0`). Manual: `wp core multisite-convert` first, then `WP_MULTISITE=1` + recreate. Do not expect local subdomain or multi-domain hosting. See `docs/wordpress/multisite-convert.md`.
 
 ### 2026-11-18 Leave migrated wp-content as 700/600 owned by host UID
 
