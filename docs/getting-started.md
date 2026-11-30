@@ -70,6 +70,8 @@ export PATH="${TROCKENDOCK_ROOT}/stacks/wordpress/bin:${TROCKENDOCK_ROOT}/stacks
 
 Purge requires the stack to be fully down already (Remove stack first). It never runs `compose down` itself. Double confirm: `[y/N]` then type the folder name. CLI: `bin/project-purge.sh --project <folder> --dry-run` / `--yes`.
 
+Successful Platform → Start / Stop / Remove stack / Purge regenerates the link hub (soft-fail). Open browser tabs still need a reload to show the new HTML.
+
 CLI equivalent — from any **project folder**:
 
 ```bash
@@ -79,7 +81,7 @@ docker compose down       # Remove stack equivalent (keeps volumes + folder)
 docker compose logs -f
 ```
 
-Regenerate and open the link hub:
+Manual hub regen / open (also Platform → Refresh / Open link hub):
 
 ```bash
 source config/load-config.sh

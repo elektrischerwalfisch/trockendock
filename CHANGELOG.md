@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- feat: refresh link hub after Platform start stop down and purge
 - feat: add path-only Multisite convert CLI and menu
 - feat: add Platform purge for project folder and DB volume
 - feat: prompt for WP table prefix on create and clarify stack-defaults examples

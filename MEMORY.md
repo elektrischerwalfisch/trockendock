@@ -7,10 +7,10 @@
 
 ## Current Status
 
-**Date**: 2026-11-29
+**Date**: 2026-11-30
 **Phase**: Phase 2 · Hardening & polish
 
-**Working on**: Phase 2 · C — slim-fill `docs/ARCHITECTURE.md`, or [#5](https://github.com/elektrischerwalfisch/trockendock/issues/5) validate image pins.
+**Working on**: Phase 2 · C — slim-fill `docs/ARCHITECTURE.md`, or backlog [#5](https://github.com/elektrischerwalfisch/trockendock/issues/5) validate image pins.
 
 **Next steps**:
 - [x] 1) Pin on create/migrate (`docs/issue-worklogs/done/pin-stack-image-versions-on-create-migrate.md`) — local worklog closed 2026-11-25
@@ -21,7 +21,8 @@
 - [x] #6 Menu pick existing project (`docs/issue-worklogs/done/menu-pick-existing-project.md`) — local + GitHub closed 2026-11-26
 - [x] #4 Menu WP `wp-content` ownership switch (`docs/issue-worklogs/done/menu-wp-content-ownership-switch.md`) — local + GitHub closed 2026-11-26
 - [x] Platform purge project (`docs/issue-worklogs/done/menu-purge-project.md`) — local worklog closed 2026-11-27; commit when asked
-- [x] Multisite convert via menu/CLI (`docs/issue-worklogs/done/menu-multisite-convert.md`) — local worklog closed 2026-11-29; commit when asked
+- [x] Multisite convert via menu/CLI (`docs/issue-worklogs/done/menu-multisite-convert.md`) — local + GitHub **#7** closed 2026-11-29; commit when asked
+- [x] Refresh hub after Platform start/stop/down/purge (`docs/issue-worklogs/done/menu-refresh-hub-after-compose.md`) — local + GitHub **#9** closed 2026-11-30; commit when asked
 - [ ] Backlog: validate image pins exist on Hub/registry ([`docs/issue-worklogs/unassigned/validate-docker-image-pins-exist.md`](docs/issue-worklogs/unassigned/validate-docker-image-pins-exist.md)) (#5)
 
 ---
@@ -89,6 +90,11 @@
 - 2026-11-29 Multisite convert: `wp-stack multisite convert` (path only; convert → `.env` → recreate) + menu item 7; smoke guards; docs menu-first
 - 2026-11-29 Multisite convert **close worklog** → `docs/issue-worklogs/done/`; Next = Phase 2 · C or #5
 - 2026-11-29 Multisite: clarified path-only locally (CLI/menu/docs/`.env.example`); `WP_MULTISITE_SUBDOMAIN` kept for migrate/Compose, not offered as convert option
+- 2026-11-29 Multisite convert **close github issue** #7; Next = Phase 2 · C or #5
+- 2026-11-30 Worklog (unassigned): refresh link hub after Platform start/stop/down/purge
+- 2026-11-30 Hub refresh after Platform Start/Stop/Remove/Purge: `menu_refresh_link_hub_soft` + `menu_run_then_refresh_hub`; docs; worklog → `active/`
+- 2026-11-30 Hub refresh after compose **close worklog** → `docs/issue-worklogs/done/`; Next = Phase 2 · C or #5
+- 2026-11-30 Hub refresh after compose **close github issue** #9; Next = Phase 2 · C or #5
 
 ---
 

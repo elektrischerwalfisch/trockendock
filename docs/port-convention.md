@@ -97,7 +97,7 @@ The generator builds cards from each project `.env` (+ a Compose snapshot). It *
 | Guided image bump   | [`wordpress/image-bump.md`](wordpress/image-bump.md)                               |
 | Soft defaults       | [`../config/README.md`](../config/README.md)                                       |
 
-After create, migrate `--yes`, or image bump `--yes`, regenerate the hub (menu Platform → Refresh link hub, or `$GENERATE_INDEX_SCRIPT`). Bump already refreshes the hub by default.
+After create, migrate `--yes`, or image bump `--yes`, regenerate the hub (menu Platform → Refresh link hub, or `$GENERATE_INDEX_SCRIPT`). Bump already refreshes the hub by default. Platform → Start / Stop / Remove stack / Purge also regenerates the hub on success (soft-fail); reload an open hub tab to see the new run-state badge.
 
 ## Stack detection in the link hub
 

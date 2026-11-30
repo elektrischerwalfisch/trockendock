@@ -85,6 +85,37 @@ menu_run() {
   return 0
 }
 
+# Soft-fail link hub regen (same idea as image-bump hub refresh).
+menu_refresh_link_hub_soft() {
+  if [[ ! -x "${GENERATE_INDEX_SCRIPT:-}" ]]; then
+    echo "trockendock-menu: WARNING: GENERATE_INDEX_SCRIPT missing or not executable — skipped hub refresh"
+    return 0
+  fi
+  echo
+  echo "→ refresh link hub"
+  if "$GENERATE_INDEX_SCRIPT"; then
+    echo "trockendock-menu: refreshed link hub: ${LOCAL_DEV_INDEX_FILE}"
+  else
+    echo "trockendock-menu: WARNING: link hub refresh failed — run Platform → Refresh link hub"
+  fi
+}
+
+# Like menu_run, but regenerates the hub after a successful command.
+menu_run_then_refresh_hub() {
+  echo
+  echo "→ $*"
+  echo
+  if "$@"; then
+    menu_refresh_link_hub_soft
+    menu_pause
+    return 0
+  fi
+  echo
+  echo "trockendock-menu: command failed — hub not refreshed."
+  menu_pause
+  return 0
+}
+
 # Open a local HTML file in the default *web browser*.
 # Do not use plain xdg-open on the path: text/html may be bound to a non-browser
 # (on this machine: Thunderbird), which opens a compose window instead of a tab.
@@ -738,7 +769,7 @@ menu_pick_compose_project() {
 menu_compose_start() {
   menu_pick_compose_project "Start Docker project (stopped only)" "stopped"
   [[ -n "${MENU_SELECTED_PROJECT:-}" ]] || return 0
-  menu_run docker compose \
+  menu_run_then_refresh_hub docker compose \
     -f "${MENU_SELECTED_PROJECT}/docker-compose.yml" \
     --project-directory "$MENU_SELECTED_PROJECT" \
     up -d
@@ -750,7 +781,7 @@ menu_compose_stop() {
   if ! menu_confirm_yes "Stop containers for $(basename "$MENU_SELECTED_PROJECT")"; then
     return 0
   fi
-  menu_run docker compose \
+  menu_run_then_refresh_hub docker compose \
     -f "${MENU_SELECTED_PROJECT}/docker-compose.yml" \
     --project-directory "$MENU_SELECTED_PROJECT" \
     stop
@@ -782,7 +813,7 @@ menu_compose_down() {
     menu_pause
     return 0
   fi
-  menu_run docker compose \
+  menu_run_then_refresh_hub docker compose \
     -f "${MENU_SELECTED_PROJECT}/docker-compose.yml" \
     --project-directory "$MENU_SELECTED_PROJECT" \
     down
@@ -823,13 +854,12 @@ menu_compose_purge() {
     echo
     echo "Optional: orphan DB volumes (no matching project folder):"
     "$PROJECT_PURGE" --list-orphans || true
-    echo
-    echo "Refresh the link hub when convenient (Platform → Refresh link hub)."
+    menu_refresh_link_hub_soft
     menu_pause
     return 0
   fi
   echo
-  echo "trockendock-menu: purge failed or partial — see messages above."
+  echo "trockendock-menu: purge failed or partial — hub not refreshed."
   menu_pause
 }
 
